@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * heartbeat-coordinator.js - main-agent 心跳协调器
+ * heartbeat-coordinator.js - Wilson 心跳协调器
  * 
  * 职责：
  * 1. 激活依赖完成的任务（queued → pending）
@@ -173,7 +173,7 @@ async function reviewTask(task) {
   logEvent('review_started', {
     task_id: task.task_id,
     current_iteration: task.current_iteration,
-    model: 'advanced-model/sonnet'
+    model: 'aiberm/claude-sonnet-4-6'
   });
   
   try {
@@ -267,7 +267,7 @@ function updateTaskAfterReview(task, review) {
  * 主流程
  */
 async function heartbeat() {
-  console.log('🫀 main-agent 心跳开始...');
+  console.log('🫀 Wilson 心跳开始...');
   console.log('='.repeat(50));
   
   logEvent('heartbeat_started', { agent: 'wilson' });
@@ -321,7 +321,7 @@ async function heartbeat() {
     }
     
     console.log('='.repeat(50));
-    console.log(`🫀 main-agent 心跳完成，处理 ${processedCount} 个任务`);
+    console.log(`🫀 Wilson 心跳完成，处理 ${processedCount} 个任务`);
     
     logEvent('heartbeat_completed', {
       processed: processedCount,

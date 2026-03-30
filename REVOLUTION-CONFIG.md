@@ -19,16 +19,16 @@
 
 **Reviewer/Auditor:**
 ```
-优先：default-model/gemini-pro (Google 官方)
+优先：高级模型
  ↓ 认证失败 (401)
-回退：advanced-model/gemini-pro (Aiberm)
+回退：备用模型
 ```
 
 **Executor:**
 ```
-优先：advanced-model/gpt (代码能力强)
+优先：默认模型（代码能力强）
  ↓ 超时/失败
-回退：default-model/qwen-plus (稳定快速)
+回退：协调模型（稳定快速）
 ```
 
 ### 3. 强制审核流程
@@ -50,7 +50,7 @@
 ### Step 1: 审阅 (Reviewer)
 
 **超时：** 300 秒  
-**模型：** `default-model/gemini-pro` → fallback → `advanced-model/gemini-pro`
+**模型：** `高级模型` → fallback → `备用模型`
 
 **任务：**
 1. 读取所有 reference_files
@@ -73,7 +73,7 @@
 ### Step 2: 执行 (Executor)
 
 **超时：** 300 秒  
-**模型：** `advanced-model/gpt` → fallback → `default-model/qwen-plus`
+**模型：** `默认模型` → fallback → `协调模型`
 
 **任务：**
 1. 严格按 Reviewer 指令执行
@@ -96,7 +96,7 @@
 ### Step 3: 审核 (Auditor) ⭐ 强制
 
 **超时：** 180 秒  
-**模型：** `default-model/gemini-pro` → fallback → `advanced-model/gemini-pro`
+**模型：** `高级模型` → fallback → `备用模型`
 
 **任务：**
 1. 对比原始指令与执行结果
@@ -149,18 +149,18 @@
 {
   "roles": {
     "reviewer": {
-      "primary": "default-model/gemini-pro",
-      "fallback": "advanced-model/gemini-pro"
+      "primary": "高级模型",
+      "fallback": "备用模型"
     },
     "executor": {
-      "primary": "advanced-model/gpt",
-      "fallback": "default-model/qwen-plus"
+      "primary": "默认模型",
+      "fallback": "协调模型"
     },
     "auditor": {
-      "primary": "default-model/gemini-pro",
-      "fallback": "advanced-model/gemini-pro"
+      "primary": "高级模型",
+      "fallback": "备用模型"
     },
-    "coordinator": "default-model/qwen-plus"
+    "coordinator": "协调模型"
   },
   "timeouts": {
     "reviewer": 300,

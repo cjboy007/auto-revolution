@@ -1,6 +1,6 @@
 # Evolution Scripts - 进化系统工具集
 
-**位置：** `<workspace>/workspace/evolution/scripts/`
+**位置：** `/Users/wilson/.openclaw/workspace/evolution/scripts/`
 
 ---
 
@@ -183,9 +183,9 @@ node scripts/activate-queued-tasks.js
 4. 如果依赖全部为 `completed` 或 `packaged`，激活任务（`queued` → `pending`）
 5. 记录到 `history[]` 和 `events.log`
 
-**集成到 main-agent 心跳：**
+**集成到 Wilson 心跳：**
 ```javascript
-// main-agent 心跳伪代码
+// Wilson 心跳伪代码
 function heartbeat() {
   // 1. 激活依赖完成的任务
   run('node scripts/activate-queued-tasks.js');
@@ -234,5 +234,5 @@ tail -f logs/events.log | jq
 
 ---
 
-**维护者：** OpenClaw Community 🧠  
+**维护者：** WILSON 🧠  
 **最后更新：** 2026-03-28

@@ -5,14 +5,6 @@
 **创建：** 2026-03-28  
 **更新：** 2026-03-29
 
-[![ClawHub](https://img.shields.io/badge/ClawHub-Related%20Skill-blue)](https://clawhub.com/skills/test-driven-revolution)
-[![GitHub](https://img.shields.io/badge/GitHub-Source%20Code-black)](https://github.com/cjboy007/auto-revolution)
-[![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
-
-> 📦 **ClawHub Skill:** 相关的 TDR 技能页面  
-> 💻 **GitHub:** 源代码和文档  
-> ⚙️ **底层引擎:** Auto Revolution 执行引擎
-
 ---
 
 ## 描述
@@ -56,7 +48,7 @@ Auto Revolution 是一个**自动化的 AI 自动进化系统**，通过 Cron �
 - 支持手动覆盖
 
 ### 4. Executor 统一 🎯
-- **默认：** `advanced-model/gpt`（代码能力强）
+- **默认：** `默认模型`（代码能力强）
 - **除非：** 用户特殊要求
 
 ### 5. 强制审核 🔒
@@ -72,16 +64,16 @@ Auto Revolution 是一个**自动化的 AI 自动进化系统**，通过 Cron �
 
 ```bash
 # 主 Agent 心跳 - 每 5 分钟
-openclaw cron add --agent wilson \
+openclaw cron add --agent main \
   --name "evolution-heartbeat" \
   --schedule "*/5 * * * *" \
-  --message "node /path/to/evolution/scripts/heartbeat-coordinator.js"
+  --message "node <workspace>/evolution/scripts/heartbeat-coordinator.js"
 
 # 审计 Agent 心跳 - 每 5 分钟
-openclaw cron add --agent warden \
-  --name "evolution-warden-heartbeat" \
+openclaw cron add --agent auditor \
+  --name "evolution-auditor-heartbeat" \
   --schedule "*/5 * * * *" \
-  --message "node /path/to/evolution/scripts/warden-heartbeat.js"
+  --message "node <workspace>/evolution/scripts/auditor-heartbeat.js"
 ```
 
 ### 2. 创建任务
@@ -154,13 +146,13 @@ evolution/
 {
   "roles": {
     "reviewer": {
-      "primary": "default-model/gemini-pro",
-      "fallback": "advanced-model/gemini-pro"
+      "primary": "高级模型",
+      "fallback": "备用模型"
     },
-    "executor": "advanced-model/gpt",
+    "executor": "默认模型",
     "auditor": {
-      "primary": "default-model/gemini-pro",
-      "fallback": "advanced-model/gemini-pro"
+      "primary": "高级模型",
+      "fallback": "备用模型"
     }
   },
   "timeouts": {
@@ -169,7 +161,7 @@ evolution/
     "auditor": 180
   },
   "enforceAudit": true,
-  "executorDefault": "advanced-model/gpt"
+  "executorDefault": "默认模型"
 }
 ```
 
@@ -192,7 +184,7 @@ evolution/
 ### Step 2: 审阅 (Reviewer)
 
 **超时：** 300 秒  
-**模型：** `default-model/gemini-pro` → fallback → `advanced-model/gemini-pro`
+**模型：** `高级模型` → fallback → `备用模型`
 
 **操作：**
 1. 读取所有 reference_files
@@ -205,7 +197,7 @@ evolution/
 ### Step 3: 执行 (Executor)
 
 **超时：** 300 秒  
-**模型：** `advanced-model/gpt`
+**模型：** `默认模型`
 
 **操作：**
 1. 严格按 Reviewer 指令执行
@@ -218,7 +210,7 @@ evolution/
 ### Step 4: 审核 (Auditor) ⭐ 强制
 
 **超时：** 180 秒  
-**模型：** `default-model/gemini-pro` → fallback → `advanced-model/gemini-pro`
+**模型：** `高级模型` → fallback → `备用模型`
 
 **操作：**
 1. 对比原始指令与执行结果
@@ -271,7 +263,7 @@ evolution/
 
 - **文档更新** → 简化流程（快速、免费）
 - **新功能** → 完整流程（有审核、免费）
-- **安全修复** → 高级流程（Sonnet 审核、付费）
+- **安全修复** → 高级流程（顶级模型审核、付费）
 
 ### 3. 心跳配置
 
